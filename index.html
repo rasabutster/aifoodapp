@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>FoodCal — บันทึกแคลอรี่จากรูปอาหาร</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">🍜</span>
+      <span class="brand-name">FoodCal</span>
+    </div>
+    <button id="settingsBtn" class="icon-btn" title="ตั้งค่า">⚙️</button>
+  </header>
+
+  <!-- Daily summary -->
+  <section class="summary-card">
+    <div class="summary-left">
+      <div class="summary-label">แคลอรี่วันนี้</div>
+      <div class="summary-value"><span id="totalCal">0</span><span class="summary-unit">kcal</span></div>
+      <div class="summary-goal-row">
+        <input id="goalInput" type="number" min="0" step="50" class="goal-input" placeholder="เป้าหมาย/วัน">
+        <span class="goal-suffix">kcal</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill"></div>
+      </div>
+    </div>
+    <div class="summary-right">
+      <input id="dateSelect" type="date" class="date-input">
+      <div class="summary-meta"><span id="mealCount">0</span> มื้อ</div>
+    </div>
+  </section>
+
+  <!-- Capture / Add entry -->
+  <section class="capture-card">
+    <div class="capture-preview" id="previewWrap">
+      <img id="previewImg" alt="รูปอาหาร" />
+      <div id="previewPlaceholder" class="preview-placeholder">
+        <span class="placeholder-icon">📷</span>
+        <span>ถ่ายรูปหรือเลือกรูปอาหาร</span>
+      </div>
+    </div>
+
+    <input type="file" id="fileInput" accept="image/*" capture="environment" hidden>
+
+    <div class="capture-actions">
+      <button id="pickBtn" class="btn btn-outline">📷 ถ่าย/เลือกรูป</button>
+      <button id="analyzeBtn" class="btn btn-primary" disabled>✨ วิเคราะห์ด้วย AI</button>
+    </div>
+
+    <div id="analyzeStatus" class="analyze-status"></div>
+
+    <div class="form-grid">
+      <label class="field">
+        <span class="field-label">ชื่อเมนู</span>
+        <input id="nameInput" type="text" placeholder="เช่น ข้าวผัดกะเพราหมูสับ">
+      </label>
+      <label class="field field-cal">
+        <span class="field-label">แคลอรี่ (kcal)</span>
+        <input id="calInput" type="number" min="0" step="1" placeholder="0">
+      </label>
+    </div>
+
+    <button id="saveBtn" class="btn btn-save" disabled>＋ บันทึกมื้ออาหาร</button>
+  </section>
+
+  <!-- Entries list -->
+  <section class="entries-section">
+    <div class="entries-head">
+      <h2>รายการอาหาร</h2>
+    </div>
+    <div id="entriesList" class="entries-list"></div>
+    <div id="emptyState" class="empty-state">
+      <span class="placeholder-icon">🍽️</span>
+      <p>ยังไม่มีรายการอาหารในวันนี้</p>
+    </div>
+  </section>
+
+</div>
+
+<!-- Settings Modal -->
+<div id="settingsModal" class="modal-overlay" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3>ตั้งค่า AI วิเคราะห์รูปอาหาร</h3>
+      <button id="closeSettings" class="icon-btn">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <label class="field">
+        <span class="field-label">ผู้ให้บริการ AI</span>
+        <select id="providerSelect" class="select-input">
+          <option value="openai">ChatGPT (OpenAI)</option>
+          <option value="gemini">Gemini (Google)</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">API Key</span>
+        <input id="apiKeyInput" type="password" placeholder="วาง API key ของคุณที่นี่" autocomplete="off">
+      </label>
+
+      <label class="field">
+        <span class="field-label">Model (ไม่บังคับ)</span>
+        <input id="modelInput" type="text" placeholder="ค่าเริ่มต้นจะถูกใช้ถ้าเว้นว่าง">
+      </label>
+
+      <p class="hint">
+        API key ของคุณจะถูกเก็บไว้ในเบราว์เซอร์นี้เท่านั้น (localStorage) ไม่ถูกส่งไปที่อื่นนอกจาก API ของผู้ให้บริการที่เลือกโดยตรง
+      </p>
+
+      <div class="modal-actions">
+        <button id="saveSettingsBtn" class="btn btn-primary">บันทึกการตั้งค่า</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast" hidden></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
